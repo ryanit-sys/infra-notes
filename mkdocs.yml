@@ -35,9 +35,13 @@ markdown_extensions:
 - attr_list
 - md_in_html
 - pymdownx.details
-- pymdownx.superfences
 - pymdownx.highlight:
     anchor_linenums: true
+- pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 nav:
 - Home: index.md
 - Ceph:
@@ -86,3 +90,4 @@ nav:
   - 02 - Kết quả kiểm thử trước đây: s3/02-ket-qua-kiem-thu-truoc-day.md
 - Contributing: contributing.md
 - Import status: import-status.md
+

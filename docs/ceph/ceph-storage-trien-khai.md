@@ -7,8 +7,8 @@
 1. Components
 2. [RADOS Block Device (RBD)](#rbd)
 3. [RADOS Gateway (RGW)](#rgw)
-4. [Monitor](#Monitor)
-5. [Upgrade](#Upgrade)
+4. Monitor
+5. Upgrade
 ### Các thành phần
 ### RBD
 ### RGW

@@ -6,7 +6,7 @@
 
 ### Mô hình Network Cluster
 
-> Hình nguồn chưa xuất bản: cần kiểm tra thông tin riêng tư trước khi bổ sung.
+![Mô hình mạng Proxmox](../assets/proxmox-network.png)
 
 #### Upgrade
 ```
