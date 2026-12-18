@@ -1,0 +1,88 @@
+site_name: Infrastructure Notes
+site_description: Ceph · Proxmox · S3 — personal infrastructure knowledge
+site_url: https://ryanit-sys.github.io/infra-notes/
+repo_url: https://github.com/ryanit-sys/infra-notes
+theme:
+  name: material
+  language: en
+  palette:
+  - scheme: default
+    primary: teal
+    accent: cyan
+    toggle:
+      icon: material/brightness-7
+      name: Switch to dark mode
+  - scheme: slate
+    primary: teal
+    accent: cyan
+    toggle:
+      icon: material/brightness-4
+      name: Switch to light mode
+  features:
+  - navigation.tabs
+  - navigation.sections
+  - navigation.top
+  - search.suggest
+  - search.highlight
+  - content.code.copy
+plugins:
+- search:
+    lang:
+    - en
+markdown_extensions:
+- admonition
+- tables
+- attr_list
+- md_in_html
+- pymdownx.details
+- pymdownx.superfences
+- pymdownx.highlight:
+    anchor_linenums: true
+nav:
+- Home: index.md
+- Ceph:
+  - Overview: ceph/index.md
+  - 00 Ceph MOC: ceph/00-ceph-moc.md
+  - 01 Kiến trúc tổng quan: ceph/01-kien-truc-tong-quan.md
+  - 02 RADOS - Pool - PG - CRUSH: ceph/02-rados-pool-pg-crush.md
+  - 10 MON - Monitor: ceph/10-mon-monitor.md
+  - 11 MGR - Manager: ceph/11-mgr-manager.md
+  - 12 OSD - Object Storage Daemon: ceph/12-osd-object-storage-daemon.md
+  - 13 MDS - Metadata Server: ceph/13-mds-metadata-server.md
+  - 14 RGW - RADOS Gateway: ceph/14-rgw-rados-gateway.md
+  - 20 Replication và Erasure Coding: ceph/20-replication-va-erasure-coding.md
+  - 21 BlueStore và FileStore: ceph/21-bluestore-va-filestore.md
+  - 22 Luồng đọc ghi - Peering - Recovery - Scrub: ceph/22-luong-doc-ghi-peering-recovery-scrub.md
+  - 30 RBD - Block Storage: ceph/30-rbd-block-storage.md
+  - 31 CephFS - File Storage: ceph/31-cephfs-file-storage.md
+  - 32 RGW - Object Storage S3: ceph/32-rgw-object-storage-s3.md
+  - 40 Vận hành hằng ngày: ceph/40-van-hanh-hang-ngay.md
+  - 41 Bảo trì - Thêm bớt OSD - Upgrade: ceph/41-bao-tri-them-bot-osd-upgrade.md
+  - 42 Trạng thái PG và Troubleshooting: ceph/42-trang-thai-pg-va-troubleshooting.md
+  - 43 Phiên bản Ceph: ceph/43-phien-ban-ceph.md
+  - CEPH Storage triển khai: ceph/ceph-storage-trien-khai.md
+- Proxmox:
+  - Overview: proxmox/index.md
+  - Proxmox Virtual Enviroment: proxmox/proxmox-virtual-enviroment.md
+- S3:
+  - Overview: s3/index.md
+  - 00 - Sổ tay vận hành S3 và ClickHouse: s3/00-so-tay-van-hanh-s3-va-clickhouse.md
+  - 01 - Quy hoạch hai site: s3/01-quy-hoach-hai-site.md
+  - 02 - Chuẩn bị Ubuntu và Ceph: s3/02-chuan-bi-ubuntu-va-ceph.md
+  - 03 - Kết nối RGW: s3/03-ket-noi-rgw.md
+  - 04 - Biên dịch OpenResty: s3/04-bien-dich-openresty.md
+  - 05 - Bật HTTPS và cache: s3/05-bat-https-va-cache.md
+  - 07 - Thu log bằng Vector: s3/07-thu-log-bang-vector.md
+  - 08 - Đối chiếu S3 UID: s3/08-doi-chieu-s3-uid.md
+  - 09 - Giám sát Grafana và Prometheus: s3/09-giam-sat-grafana-va-prometheus.md
+  - 10 - Nghiệm thu và bàn giao: s3/10-nghiem-thu-va-ban-giao.md
+  - 01 - Kiểm tra đầu ca: s3/01-kiem-tra-dau-ca.md
+  - 02 - Bảo trì và kết thúc ca: s3/02-bao-tri-va-ket-thuc-ca.md
+  - 01 - Khoanh vùng sự cố: s3/01-khoanh-vung-su-co.md
+  - 02 - Gửi bù và đối chiếu UID: s3/02-gui-bu-va-doi-chieu-uid.md
+  - Nhật ký ca: s3/nhat-ky-ca.md
+  - Phiếu thay đổi: s3/phieu-thay-doi.md
+  - 01 - Thực hành và nghiệm thu: s3/01-thuc-hanh-va-nghiem-thu.md
+  - 02 - Kết quả kiểm thử trước đây: s3/02-ket-qua-kiem-thu-truoc-day.md
+- Contributing: contributing.md
+- Import status: import-status.md
