@@ -33,7 +33,7 @@ datasources:
     type: grafana-clickhouse-datasource
     access: proxy
     jsonData:
-      host: 192.0.2.10
+      host: 192.0.2.15
       port: 9000
       protocol: native
       username: s3_read
@@ -67,7 +67,7 @@ scrape_configs:
     static_configs:
       - targets: ["192.0.2.10:9113"]
         labels: {site: hcm, cluster: ceph-hcm, gateway: gw-a}
-      - targets: ["192.0.2.10:9113"]
+      - targets: ["192.0.2.12:9113"]
         labels: {site: hn, cluster: ceph-hn, gateway: gw-b}
 S3_CONFIG_EOF
 ```

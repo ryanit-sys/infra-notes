@@ -29,7 +29,7 @@ cat > 'ceph.conf.example' <<'S3_CONFIG_EOF'
 [client.rgw.gw-a]
 keyring = /etc/ceph/ceph.client.rgw.gw-a.keyring
 rgw_dns_name = s3-hcm.example.com
-rgw_frontends = beast endpoint=192.0.2.10:7480
+rgw_frontends = beast endpoint=192.0.2.11:7480
 rgw_enable_ops_log = true
 rgw_ops_log_rados = false
 rgw_ops_log_file_path = /var/log/ceph/ops.json
@@ -99,7 +99,7 @@ systemctl daemon-reload
 ```bash
 systemctl enable --now s3-rgw
 journalctl -u s3-rgw -n 30
-curl -sSI http://192.0.2.10:7480/
+curl -sSI http://192.0.2.11:7480/
 ```
 Phản hồi S3 403 khi chưa ký có thể hợp lệ. Kiểm tra firewall chỉ nhận từ proxy. Tạo hai user lab trên host quản trị, lưu đầu ra vào kho bí mật, không đưa vào log.
 

@@ -165,7 +165,7 @@ server {
  listen 9113;
  location /status {
    allow 127.0.0.1;
-   allow 192.0.2.10;
+   allow 192.0.2.14;
    deny all;
    vhost_traffic_status_display;
    vhost_traffic_status_display_format prometheus;

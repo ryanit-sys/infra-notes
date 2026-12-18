@@ -69,7 +69,7 @@ mon warn on insecure global id reclaim = false
 mon data avail warn = 1
 mgr initial modules =
 EOF
-cat /kit/03-rgw/ceph.conf.example | sed 's/192.0.2.10/127.0.0.1/g' >>/etc/ceph/ceph.conf
+cat /kit/03-rgw/ceph.conf.example | sed 's/192.0.2.11/127.0.0.1/g' >>/etc/ceph/ceph.conf
 monmaptool --create --fsid "$fsid" --add a 127.0.0.1:6789 /tmp/monmap
 ceph-mon --mkfs -i a --monmap /tmp/monmap
 ceph-mon -i a
@@ -928,7 +928,7 @@ for i in 1 2 3; do
 done
 echo "PASS HA"
 if [[ -n ${PLUGIN_DIR:-} ]];then
- sed 's/192.0.2.10/ch1/' 09-grafana/datasources/s3.yaml > "$base/s3.yaml"
+ sed 's/192.0.2.15/ch1/' 09-grafana/datasources/s3.yaml > "$base/s3.yaml"
  docker run -d --network "$lab" --label "s3.lab=$lab" --name "$lab-grafana" --memory=768m -e S3_READ_PASSWORD=readtest -e GF_SECURITY_ADMIN_PASSWORD=localtest -e GF_ANALYTICS_REPORTING_ENABLED=false -v "$base/s3.yaml:/etc/grafana/provisioning/datasources/s3.yaml:ro" -v "$PLUGIN_DIR:/var/lib/grafana/plugins:ro" grafana/grafana:11.6.0 >/dev/null
  api() { docker exec -i "$lab-grafana" wget -qO- "$@" ; }
  url=http://REDACTED:REDACTED@127.0.0.1:3000
@@ -1077,14 +1077,14 @@ mkdir -p /etc/s3/tls /var/log/s3
 cp 04-openresty/*.conf 05-proxy-cache/*.lua 05-proxy-cache/proxy.conf /etc/s3/
 cp /src/test.mmdb /etc/s3/GeoLite2-City.mmdb
 cp 05-proxy-cache/tls/server.conf /etc/s3/tls/
-sed 's/192.0.2.10/127.0.0.1/g' 05-proxy-cache/upstream-http.conf >/etc/s3/upstream.conf
+sed 's/192.0.2.11/127.0.0.1/g' 05-proxy-cache/upstream-http.conf >/etc/s3/upstream.conf
 cp 05-proxy-cache/cache-public/cache.conf /etc/s3/
 (cd /etc/s3/tls && bash /kit/05-proxy-cache/tls/lab.sh s3-hcm.example.com 2>/dev/null)
 python3 10-operations/mock-rgw.py >/tmp/origin.log 2>&1 &
 echo v1 >/tmp/object
 nginx -c /etc/s3/nginx.conf
 cp 09-grafana/prometheus/s3.rules.yml /tmp/
-sed 's/192.0.2.10/127.0.0.1/;s/192.0.2.10/127.0.0.1/;s/15s/1s/;s/8s/1s/' 09-grafana/prometheus/prometheus.yml >/tmp/prom.yml
+sed 's/192.0.2.10/127.0.0.1/;s/192.0.2.12/127.0.0.1/;s/15s/1s/;s/8s/1s/' 09-grafana/prometheus/prometheus.yml >/tmp/prom.yml
 /bin/prometheus-local --config.file=/tmp/prom.yml --storage.tsdb.path=/tmp/db --web.listen-address=127.0.0.1:9090 --storage.tsdb.retention.time=90d >/tmp/log 2>&1 &
 sleep 4
 curl -fsS --cacert /etc/s3/tls/fullchain.pem --resolve s3-hcm.example.com:443:127.0.0.1 -o /dev/null https://s3-hcm.example.com/public-assets/test
@@ -1122,7 +1122,7 @@ mkdir -p /etc/s3/tls /var/log/s3
 cp 04-openresty/*.conf 05-proxy-cache/*.lua 05-proxy-cache/proxy.conf /etc/s3/
 cp /src/test.mmdb /etc/s3/GeoLite2-City.mmdb
 cp 05-proxy-cache/tls/server.conf /etc/s3/tls/
-sed 's/192.0.2.10/127.0.0.1/g' 05-proxy-cache/upstream-http.conf >/etc/s3/upstream.conf
+sed 's/192.0.2.11/127.0.0.1/g' 05-proxy-cache/upstream-http.conf >/etc/s3/upstream.conf
 (cd /etc/s3/tls && bash /kit/05-proxy-cache/tls/lab.sh s3-hcm.example.com 2>/dev/null)
 python3 10-operations/mock-rgw.py >/tmp/origin.log 2>&1 &
 origin=$!
@@ -1195,7 +1195,7 @@ docker run -d --name "$lab-proxy" --label "s3.lab=$lab" --network "container:$la
  cp 04-openresty/*.conf 05-proxy-cache/*.lua 05-proxy-cache/proxy.conf /etc/s3/
  cp /src/test.mmdb /etc/s3/GeoLite2-City.mmdb
  cp 05-proxy-cache/tls/server.conf /etc/s3/tls/
- sed s/192.0.2.10/127.0.0.1/g 05-proxy-cache/upstream-http.conf >/etc/s3/upstream.conf
+ sed s/192.0.2.11/127.0.0.1/g 05-proxy-cache/upstream-http.conf >/etc/s3/upstream.conf
  cp 05-proxy-cache/cache-advanced/cache.conf /etc/s3/
  cd /etc/s3/tls
  bash /kit/05-proxy-cache/tls/lab.sh s3-hcm.example.com

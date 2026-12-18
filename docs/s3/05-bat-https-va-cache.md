@@ -179,7 +179,7 @@ Tạo file dùng cho bước cài đặt bên dưới. Thay địa chỉ, tên s
 ```bash
 mkdir -p '.'
 cat > 'upstream-http.conf' <<'S3_CONFIG_EOF'
-proxy_pass http://192.0.2.10:7480;
+proxy_pass http://192.0.2.11:7480;
 S3_CONFIG_EOF
 ```
 
@@ -195,7 +195,7 @@ proxy_ssl_name rgw-a.internal.example.com;
 proxy_ssl_verify on;
 proxy_ssl_verify_depth 3;
 proxy_ssl_trusted_certificate /etc/s3/tls/rgw-ca.pem;
-proxy_pass https://192.0.2.10:8443;
+proxy_pass https://192.0.2.11:8443;
 S3_CONFIG_EOF
 ```
 
@@ -234,7 +234,7 @@ systemctl enable --now certbot.timer
 certbot renew --dry-run
 # Đặt script executable trong /etc/letsencrypt/renewal-hooks/deploy/ chạy nginx -t -c /etc/s3/nginx.conf && systemctl reload openresty
 ```
-Trên RGW cho HTTPS đặt rgw_frontends = beast ssl_endpoint=192.0.2.10:8443 ssl_certificate=/etc/ceph/rgw.pem. File PEM chứa cả chain và private key đọc được bởi ceph, mode 0600. SAN phải có tên trùng proxy_ssl_name. Khởi động lại unit, kiểm tra openssl s_client với -verify_hostname và CA. Với HTTP giữ 7480 trong mạng cô lập.
+Trên RGW cho HTTPS đặt rgw_frontends = beast ssl_endpoint=192.0.2.11:8443 ssl_certificate=/etc/ceph/rgw.pem. File PEM chứa cả chain và private key đọc được bởi ceph, mode 0600. SAN phải có tên trùng proxy_ssl_name. Khởi động lại unit, kiểm tra openssl s_client với -verify_hostname và CA. Với HTTP giữ 7480 trong mạng cô lập.
 
 
 
